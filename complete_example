@@ -1,0 +1,63 @@
+// ✅ Preprocessor: Simple
+#include<stdio.h>
+#define MAX_KEYWORDS 20
+
+// ➕ Preprocessor with spaces and unknown directives
+#  define   VALUE 100
+#unknown_directive
+
+int main() {
+    // ✅ Keywords
+    int x = 10;
+    float y = 10.99;
+    char c = 'm';
+    double d = .99;
+    void func();
+
+    // ✅ Operators (single & multi char)
+    x++; y--; x += 2; y /= 3;
+    if (x == y && y != 0 || x <= 5) {
+        x = x << 1;
+    }
+
+    // ✅ Special characters
+    int arr[5] = {1, 2, 3, 4, 5};
+
+    // ✅ Constants
+    char ch = 'a';
+    char newline = '\n';         // ❌ string/char with escape
+    int num = 012;               // ✅ octal
+    int hex = 0xA;               // ➕ hexadecimal
+    int bin = 0b1010;            // ➕ binary
+    float negFloat = -10.5;      // ❌ signed float
+    int posInt = +10;            // ❌ signed int
+
+    // ✅ Strings
+    printf("Hello World\n");
+    printf("Value is %d\n", num);   // ❌ format specifiers in string
+
+    // ⚪ Identifiers
+    int total_sum = 100;
+    int _start = 5;
+    int marks1 = 88;
+
+    // ⚪ Invalid identifiers
+    int 1var = 10;                // ❌ invalid
+    int @value = 20;              // ❌ invalid
+
+    // ⚪ Struct
+    struct Student {
+        int id;
+        char name[20];
+    };
+
+    // ❌ Complex expression
+    if ((x + y) * (z - 2) >= 100) {
+        return 0;
+    }
+
+    // ⚪ Nested strings with escaped quotes (❌ not handled yet)
+    char quote[] = "She said, \"Hello\"";
+
+    return 0;
+}
